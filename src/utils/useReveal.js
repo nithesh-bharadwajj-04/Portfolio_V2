@@ -14,8 +14,12 @@ export function useScrollReveal() {
 
     const observer = new IntersectionObserver(
       (entries) => {
+        let batchIndex = 0;
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
+            const delay = batchIndex * 75;
+            batchIndex += 1;
+            entry.target.style.transitionDelay = `${delay}ms`;
             entry.target.classList.add("is-visible");
             observer.unobserve(entry.target);
           }
@@ -28,3 +32,5 @@ export function useScrollReveal() {
     return () => observer.disconnect();
   }, []);
 }
+
+export default useScrollReveal;

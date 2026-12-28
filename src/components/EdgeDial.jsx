@@ -8,7 +8,7 @@ gsap.registerPlugin(ScrollTrigger);
 
 const TICKS = Array.from({ length: 37 }, (_, i) => i);
 
-export default function EdgeDial({ sections }) {
+export default function EdgeDial({ sections = [] }) {
   const scopeRef = useRef(null);
   const wheelRef = useRef(null);
   const needleRef = useRef(null);
@@ -16,17 +16,19 @@ export default function EdgeDial({ sections }) {
   const activeIdxRef = useRef(0);
 
   const [activeIndex, setActiveIndex] = useState(0);
-  const { unlock, tickOnStep, muted, toggleMute } = useGearAudio();
+  const [scrollPct, setScrollPct] = useState(0);
+  const { unlock, tickOnStep } = useGearAudio();
 
   useGSAP(
     () => {
-      // Master page scroll progress -> dial needle, readout %, and ratchet ticks
       ScrollTrigger.create({
         trigger: document.documentElement,
         start: "top top",
         end: "bottom bottom",
         onUpdate: (self) => {
           const pct = Math.round(self.progress * 100);
+          setScrollPct(pct);
+
           if (readoutRef.current) {
             readoutRef.current.textContent = `${String(pct).padStart(2, "0")}%`;
           }
@@ -34,11 +36,9 @@ export default function EdgeDial({ sections }) {
             gsap.set(needleRef.current, { top: `${self.progress * 100}%` });
           }
 
-          // 36 scroll steps along the wheel
           const step = Math.round(self.progress * 36);
           tickOnStep(step, false);
 
-          // Determine which of the 6 sections is currently active
           let currentIdx = 0;
           sections.forEach((sec, idx) => {
             const el = document.getElementById(sec.id);
@@ -51,7 +51,7 @@ export default function EdgeDial({ sections }) {
           if (currentIdx !== activeIdxRef.current) {
             activeIdxRef.current = currentIdx;
             setActiveIndex(currentIdx);
-            tickOnStep(step, true); // Deeper detent click when crossing sections
+            tickOnStep(step, true);
           }
         },
       });
@@ -77,6 +77,18 @@ export default function EdgeDial({ sections }) {
     if (e.buttons === 1) scrubFromClientY(e.clientY);
   };
 
+  const handleWheelKeyDown = (e) => {
+    unlock();
+    const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+    if (e.key === "ArrowDown") {
+      e.preventDefault();
+      window.scrollBy({ top: maxScroll * 0.08, behavior: "smooth" });
+    } else if (e.key === "ArrowUp") {
+      e.preventDefault();
+      window.scrollBy({ top: -maxScroll * 0.08, behavior: "smooth" });
+    }
+  };
+
   const jumpToSection = (id) => {
     unlock();
     const target = document.getElementById(id);
@@ -86,14 +98,13 @@ export default function EdgeDial({ sections }) {
   return (
     <aside className="edge-dial" ref={scopeRef} aria-label="Section scroll dial">
       <div className="dial-header">
-        <span ref={readoutRef} className="dial-readout">00%</span>
-        <button type="button" className="dial-sfx" onClick={toggleMute}>
-          SFX:{muted ? "OFF" : "ON"}
-        </button>
+        <span ref={readoutRef} className="dial-readout">
+          00%
+        </span>
       </div>
 
       <div className="dial-body">
-        <nav className="dial-sections">
+        <nav className="dial-sections" aria-label="Quick section jump">
           {sections.map((sec, idx) => (
             <button
               key={sec.id}
@@ -101,8 +112,11 @@ export default function EdgeDial({ sections }) {
               className={`dial-sec-btn ${idx === activeIndex ? "is-active" : ""}`}
               onClick={() => jumpToSection(sec.id)}
               title={sec.label}
+              aria-label={sec.label}
             >
-              <span className="dial-code">{sec.code}</span>
+              <span className="dial-code">
+                {sec.code || String(idx).padStart(2, "0")}
+              </span>
             </button>
           ))}
         </nav>
@@ -112,10 +126,13 @@ export default function EdgeDial({ sections }) {
           className="dial-wheel"
           onPointerDown={handlePointerDown}
           onPointerMove={handlePointerMove}
+          onKeyDown={handleWheelKeyDown}
+          tabIndex={0}
           role="slider"
           aria-label="Scroll scrub wheel"
           aria-valuemin={0}
           aria-valuemax={100}
+          aria-valuenow={scrollPct}
         >
           <div ref={needleRef} className="dial-needle" />
           {TICKS.map((t) => (

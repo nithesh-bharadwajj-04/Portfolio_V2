@@ -865,3 +865,327 @@ a {
     grid-template-columns: 1fr;
   }
 }
+
+/* Staggered Hero Entrance Sequence */
+@keyframes heroFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.status-badge {
+  opacity: 0;
+  animation: heroFadeUp 0.5s cubic-bezier(0.22, 1, 0.36, 1) 0.05s forwards;
+}
+
+.hero__headline {
+  opacity: 0;
+  animation: heroFadeUp 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.18s forwards;
+}
+
+.hero__intro {
+  opacity: 0;
+  animation: heroFadeUp 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.34s forwards;
+}
+
+.hero__actions {
+  opacity: 0;
+  animation: heroFadeUp 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.48s forwards;
+}
+
+.cred-card__footer {
+  margin-top: auto;
+  padding-top: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.cred-card__footer .cred-card__date {
+  margin-top: 0;
+  padding-top: 0;
+}
+
+/* Enhanced Project Card Previews */
+.pv-lingua {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.pv-bars {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.pv-bars span {
+  display: block;
+  height: 4px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--accent), rgba(21, 155, 255, 0.25));
+}
+
+.flow-node {
+  padding: 4px 8px;
+  border-radius: 6px;
+  border: 1px solid var(--border-subtle);
+  background: rgba(5, 8, 13, 0.55);
+}
+
+.pv-chart-wrap {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.pv-stat-row {
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  color: var(--text-secondary);
+}
+
+/* EdgeDial — Blueprint Telemetry Scrubber */
+.edge-dial {
+  position: fixed;
+  right: 20px;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 30;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 10px;
+  padding: 12px 10px;
+  background: rgba(10, 18, 32, 0.78);
+  backdrop-filter: blur(10px);
+  border: 1px solid var(--border-subtle);
+  border-radius: 12px;
+  user-select: none;
+}
+
+.dial-header {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 4px;
+}
+
+.dial-readout {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--accent);
+  letter-spacing: 0.06em;
+}
+
+.dial-sfx {
+  background: transparent;
+  border: 1px solid var(--border-subtle);
+  color: var(--text-secondary);
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  padding: 2px 6px;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: border-color 0.2s ease, color 0.2s ease;
+}
+
+.dial-sfx:hover,
+.dial-sfx.is-on {
+  border-color: rgba(21, 155, 255, 0.45);
+  color: var(--accent);
+}
+
+.dial-body {
+  display: flex;
+  align-items: stretch;
+  gap: 8px;
+}
+
+.dial-sections {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 2px 0;
+}
+
+.dial-sec-btn {
+  background: transparent;
+  border: none;
+  padding: 2px 4px;
+  cursor: pointer;
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  color: var(--text-secondary);
+  transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.dial-sec-btn:hover {
+  color: var(--text-primary);
+}
+
+.dial-sec-btn.is-active {
+  color: var(--accent);
+  font-weight: 600;
+  transform: translateX(-2px);
+}
+
+.dial-wheel {
+  position: relative;
+  width: 18px;
+  height: 196px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: flex-end;
+  padding: 4px 3px;
+  background: rgba(5, 8, 13, 0.75);
+  border: 1px solid var(--border-subtle);
+  border-radius: 6px;
+  cursor: ns-resize;
+  touch-action: none;
+}
+
+.dial-tick {
+  width: 5px;
+  height: 1px;
+  background: rgba(146, 155, 170, 0.28);
+}
+
+.dial-tick.is-major {
+  width: 10px;
+  background: rgba(21, 155, 255, 0.55);
+}
+
+.dial-needle {
+  position: absolute;
+  left: -3px;
+  right: -3px;
+  top: 0%;
+  height: 2px;
+  background: var(--accent);
+  box-shadow: 0 0 8px var(--accent);
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+@media (max-width: 1320px) {
+  .edge-dial {
+    display: none;
+  }
+}
+
+/* Project Card Cursor Spotlight & Diagram Motion */
+.project-card {
+  position: relative;
+}
+
+.project-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    360px circle at var(--mx, 50%) var(--my, 25%),
+    rgba(21, 155, 255, 0.14),
+    transparent 65%
+  );
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.project-card:hover::before {
+  opacity: 1;
+}
+
+/* Animate SVG Telemetry & Forecast Lines on Hover */
+.diagram-svg polyline {
+  stroke-dasharray: 320;
+  stroke-dashoffset: 0;
+  transition: stroke-dashoffset 0.75s cubic-bezier(0.22, 1, 0.36, 1),
+    filter 0.3s ease;
+}
+
+.project-card:hover .diagram-svg polyline:last-of-type {
+  filter: drop-shadow(0 0 6px rgba(21, 155, 255, 0.65));
+  animation: traceDraw 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes traceDraw {
+  from {
+    stroke-dashoffset: 260;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+/* Animate LinguaAI Rubric Bars & Pipeline Nodes on Hover */
+.pv-bars span {
+  transform-origin: left center;
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.project-card:hover .pv-bars span:nth-child(1) {
+  transform: scaleX(1.06);
+}
+
+.project-card:hover .pv-bars span:nth-child(2) {
+  transform: scaleX(1.12);
+  transition-delay: 0.05s;
+}
+
+.project-card:hover .pv-bars span:nth-child(3) {
+  transform: scaleX(1.04);
+  transition-delay: 0.1s;
+}
+
+.flow-node-active {
+  transition: box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.project-card:hover .flow-node-active {
+  border-color: var(--accent);
+  box-shadow: 0 0 14px rgba(21, 155, 255, 0.35);
+}
+
+/* Smooth Slide-In Case Study Drawer */
+@keyframes backdropFade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes drawerSlideIn {
+  from {
+    opacity: 0;
+    transform: translateX(36px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.modal-backdrop {
+  animation: backdropFade 0.22s ease forwards;
+}
+
+.detail-drawer {
+  animation: drawerSlideIn 0.32s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}

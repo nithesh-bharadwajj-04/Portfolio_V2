@@ -14,12 +14,12 @@ import { useScrollReveal } from "./utils/useReveal";
 import "./App.css";
 
 const DIAL_SECTIONS = [
-  { id: "top", label: "00 // TOP" },
-  { id: "work", label: "01 // WORK" },
-  { id: "about", label: "02 // ABOUT" },
-  { id: "skills", label: "03 // SKILLS" },
-  { id: "credentials", label: "04 // EDU" },
-  { id: "contact", label: "05 // CONTACT" },
+  { id: "top", code: "00", label: "00 // TOP" },
+  { id: "work", code: "01", label: "01 // WORK" },
+  { id: "about", code: "02", label: "02 // ABOUT" },
+  { id: "skills", code: "03", label: "03 // SKILLS" },
+  { id: "credentials", code: "04", label: "04 // EDU" },
+  { id: "contact", code: "05", label: "05 // CONTACT" },
 ];
 
 export default function App() {
@@ -163,6 +163,17 @@ export default function App() {
                   key={project.id}
                   data-reveal
                   className="project-card"
+                  onPointerMove={(e) => {
+                    const rect = e.currentTarget.getBoundingClientRect();
+                    e.currentTarget.style.setProperty(
+                      "--mx",
+                      `${e.clientX - rect.left}px`
+                    );
+                    e.currentTarget.style.setProperty(
+                      "--my",
+                      `${e.clientY - rect.top}px`
+                    );
+                  }}
                   onClick={() => setActiveProject(project)}
                   onKeyDown={(e) => {
                     if (e.key === "Enter" || e.key === " ") {
@@ -332,7 +343,19 @@ export default function App() {
                   <span className="cred-card__type">{cred.type}</span>
                   <h3 className="cred-card__title">{cred.title}</h3>
                   <p className="cred-card__issuer">{cred.issuer}</p>
-                  <span className="cred-card__date">{cred.date}</span>
+                  <div className="cred-card__footer">
+                    <span className="cred-card__date">{cred.date}</span>
+                    {cred.verifyUrl && (
+                      <a
+                        href={cred.verifyUrl}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="related-btn"
+                      >
+                        Verify ↗
+                      </a>
+                    )}
+                  </div>
                 </div>
               ))}
             </div>
@@ -391,7 +414,9 @@ export default function App() {
       {/* Footer */}
       <footer className="footer">
         <div className="container footer__inner">
-          <span>© 2026 {PROFILE.name}</span>
+          <span>
+            © {new Date().getFullYear()} {PROFILE.name}
+          </span>
           <div className="footer__right">
             <span>Built with curiosity.</span>
             <a href="#top" className="back-to-top">
@@ -443,6 +468,9 @@ export default function App() {
 
             <div className="detail-block">
               <h4>3. Dataset &amp; Technologies</h4>
+              {activeProject.dataset && (
+                <p style={{ marginBottom: "10px" }}>{activeProject.dataset}</p>
+              )}
               <div className="tag-row">
                 {activeProject.stack.map((tech) => (
                   <span key={tech} className="tech-tag">
@@ -457,8 +485,15 @@ export default function App() {
               <p>{activeProject.implementation}</p>
             </div>
 
+            {activeProject.results && (
+              <div className="detail-block">
+                <h4>5. Results &amp; Evaluation</h4>
+                <p>{activeProject.results}</p>
+              </div>
+            )}
+
             <div className="detail-block">
-              <h4>5. Challenges &amp; Learning</h4>
+              <h4>6. Challenges &amp; What Was Learned</h4>
               <p>{activeProject.challenges}</p>
             </div>
 
